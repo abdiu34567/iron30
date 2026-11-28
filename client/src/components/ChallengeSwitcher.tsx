@@ -31,7 +31,10 @@ export const ChallengeSwitcher: React.FC<ChallengeSwitcherProps> = ({
   }, [challenges, pinnedChallengeId]);
 
   return (
-    <div className="space-y-2">
+    <div
+      className="space-y-2 select-none isolate"
+      style={{ transform: 'translateZ(0)', WebkitTransform: 'translateZ(0)' }}
+    >
       <div className="flex items-center justify-between px-1">
         <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
           Active Challenges ({challenges.length})
@@ -48,7 +51,14 @@ export const ChallengeSwitcher: React.FC<ChallengeSwitcherProps> = ({
         </button>
       </div>
 
-      <div className="flex gap-2.5 overflow-x-auto pb-1.5 scrollbar-none snap-x snap-mandatory">
+      <div
+        className="flex gap-2.5 overflow-x-auto pb-1.5 scrollbar-none snap-x snap-mandatory isolate"
+        style={{
+          WebkitOverflowScrolling: 'touch',
+          transform: 'translateZ(0)',
+          WebkitTransform: 'translateZ(0)',
+        }}
+      >
         {sortedChallenges.map((c) => {
           const isSelected = c._id === selectedChallengeId;
           const isJoined = joinedChallengeIds.has(c._id);
@@ -84,16 +94,12 @@ export const ChallengeSwitcher: React.FC<ChallengeSwitcherProps> = ({
                 triggerHaptic('light');
                 onSelect(c);
               }}
-              className={`snap-start shrink-0 text-left p-3 rounded-2xl border transition-all active:scale-[0.98] min-w-[210px] max-w-[240px] relative overflow-hidden ${
+              className={`snap-start shrink-0 text-left p-3 rounded-2xl border transition-colors duration-150 active:opacity-90 min-w-[210px] max-w-[240px] relative overflow-hidden ${
                 isSelected
-                  ? 'bg-gradient-to-br from-blue-950/80 via-slate-900 to-indigo-950/80 border-blue-500/60 shadow-lg shadow-blue-500/10'
+                  ? 'bg-gradient-to-br from-blue-950/90 via-slate-900 to-indigo-950/90 border-blue-500/70'
                   : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
               }`}
             >
-              {isSelected && (
-                <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 blur-xl rounded-full pointer-events-none" />
-              )}
-
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-1.5">
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700/60">
@@ -142,7 +148,7 @@ export const ChallengeSwitcher: React.FC<ChallengeSwitcherProps> = ({
             triggerHaptic('light');
             onOpenCreate();
           }}
-          className="snap-start shrink-0 min-w-[130px] p-3 rounded-2xl border border-dashed border-slate-800 hover:border-slate-700 bg-slate-900/30 flex flex-col items-center justify-center gap-1.5 text-slate-400 hover:text-white transition-all active:scale-95"
+          className="snap-start shrink-0 min-w-[130px] p-3 rounded-2xl border border-dashed border-slate-800 hover:border-slate-700 bg-slate-900/30 flex flex-col items-center justify-center gap-1.5 text-slate-400 hover:text-white transition-colors duration-150 active:opacity-85"
         >
           <div className="p-2 rounded-full bg-slate-800 text-slate-300">
             <Plus className="w-4 h-4" />
